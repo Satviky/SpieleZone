@@ -35,6 +35,20 @@ export function initialGame() {
   };
 }
 
+function normalizeBoard(rawBoard) {
+  return Array.from({ length: 6 }, (_, rowIndex) => {
+    const row = rawBoard?.[rowIndex] ?? rawBoard?.[String(rowIndex)];
+
+    return Array.from({ length: 7 }, (_, colIndex) => {
+      const value = Array.isArray(row)
+        ? row[colIndex]
+        : row?.[colIndex] ?? row?.[String(colIndex)];
+
+      return value === "red" || value === "yellow" ? value : null;
+    });
+  });
+}
+
 export function getWinningColor(board) {
   const directions = [
     [0, 1],
@@ -115,14 +129,38 @@ export async function joinConnectFourRoom(rawCode, playerName) {
   return { code, role: "guest", uid: user.uid };
 }
 
+// export function subscribeToRoom(code, callback, onError) {
+//   return onValue(roomRef(code), (snapshot) => {
+//     if (!snapshot.exists()) {
+//       callback(null);
+//       return;
+//     }
+//     callback(snapshot.val());
+//   }, onError);
+// }
 export function subscribeToRoom(code, callback, onError) {
-  return onValue(roomRef(code), (snapshot) => {
-    if (!snapshot.exists()) {
-      callback(null);
-      return;
-    }
-    callback(snapshot.val());
-  }, onError);
+  return onValue(
+    roomRef(code),
+    (snapshot) => {
+      if (!snapshot.exists()) {
+        callback(null);
+        return;
+      }
+
+      const room = snapshot.val();
+
+      callback({
+        ...room,
+        status:
+          room.status === "closed"
+            ? "closed"
+            : room.guest
+              ? "playing"
+              : "waiting",
+      });
+    },
+    onError
+  );
 }
 
 export async function sendMove(code, uid, column) {
@@ -154,7 +192,8 @@ export async function hostApplyMove(code, request) {
   const column = Number(request.column);
   if (!Number.isInteger(column) || column < 0 || column > 6) return;
 
-  const board = (room.game.board || initialGame().board).map((row) => [...row]);
+  // const board = (room.game.board || initialGame().board).map((row) => [...row]);
+  const board = normalizeBoard(room.game?.board);
   let targetRow = -1;
   for (let row = 5; row >= 0; row--) {
     if (!board[row][column]) {
@@ -183,7 +222,7 @@ export async function requestRematch(code, uid) {
   const room = roomSnapshot.val();
   const player = uid === room.host?.uid ? "host" : uid === room.guest?.uid ? "guest" : null;
   if (!player) return;
-  await set(ref(db, `${ROOT}/${code}/rematch/${player}`), true);
+  // await set(ref(db, `${ROOT}/${code}/rematch/${player}`), true);
 }
 
 export async function hostCheckRematch(code) {
