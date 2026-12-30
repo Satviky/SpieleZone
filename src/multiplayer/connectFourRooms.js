@@ -218,11 +218,19 @@ export async function hostApplyMove(code, request) {
 
 export async function requestRematch(code, uid) {
   const roomSnapshot = await get(roomRef(code));
+
   if (!roomSnapshot.exists()) return;
+
   const room = roomSnapshot.val();
-  const player = uid === room.host?.uid ? "host" : uid === room.guest?.uid ? "guest" : null;
+
+  const player =
+    uid === room.host?.uid ? "host" :
+    uid === room.guest?.uid ? "guest" :
+    null;
+
   if (!player) return;
-  // await set(ref(db, `${ROOT}/${code}/rematch/${player}`), true);
+
+  await set(ref(db, `${ROOT}/${code}/rematch/${player}`), true);
 }
 
 export async function hostCheckRematch(code) {
