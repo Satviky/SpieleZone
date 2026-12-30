@@ -32,6 +32,8 @@ import MemoryPuzzle from './components/games/MemoryPuzzle/Memory.jsx';
 import BounceGame from './components/games/bounce/bounce.jsx';
 import NeonDodge3D from './components/games/neondodge/neondodge.jsx';
 
+// importing Kaddu ke karnaame
+import Connect4 from './games/connect-four/SayoriConnectFour.jsx'
 // Optional: 404 Page (to catch unmatched routes)
 const NotFound = () => (
   <div className="text-center text-white py-20 text-2xl">
@@ -134,6 +136,9 @@ function App() {
             <Route path="/bounce" element={<BounceGame />} />
             <Route path="/NeonDodge3D" element={<NeonDodge3D />} />
             <Route path="/test" element={<Test />} />
+
+            {/* kaddu */}
+            <Route path="/sayori/c4" element={<Connect4 />} />
 
             {/* Other pages */}
             <Route path="/about-us" element={<AboutUs />} />
