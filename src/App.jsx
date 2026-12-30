@@ -138,7 +138,7 @@ function App() {
             <Route path="/test" element={<Test />} />
 
             {/* kaddu */}
-            <Route path="/sayori/c4" element={<Connect4 />} />
+            <Route path="/sayori/games/c4" element={<Connect4 />} />
 
             {/* Other pages */}
             <Route path="/about-us" element={<AboutUs />} />
