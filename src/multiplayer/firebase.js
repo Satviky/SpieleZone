@@ -9,7 +9,7 @@ const firebaseConfig = {
   databaseURL:
     process.env.K_REACT_APP_FIREBASE_DATABASE_URL ||
     "https://sayori-web-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID || "sayori-web",
+  projectId: process.env.K_REACT_APP_FIREBASE_PROJECT_ID || "sayori-web",
   appId: process.env.K_REACT_APP_FIREBASE_APP_ID,
 };
 
