@@ -4,13 +4,13 @@ import { getDatabase } from "firebase/database";
 
 // Copy your Firebase web app values into .env (see .env.example).
 const firebaseConfig = {
-  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
-  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  apiKey: process.env.K_REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.K_REACT_APP_FIREBASE_AUTH_DOMAIN,
   databaseURL:
-    process.env.REACT_APP_FIREBASE_DATABASE_URL ||
-    "https://tryingnewgame-57ac1-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID || "tryingnewgame-57ac1",
-  appId: process.env.REACT_APP_FIREBASE_APP_ID,
+    process.env.K_REACT_APP_FIREBASE_DATABASE_URL ||
+    "https://sayori-web-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID || "sayori-web",
+  appId: process.env.K_REACT_APP_FIREBASE_APP_ID,
 };
 
 const missing = ["apiKey", "authDomain", "appId"].filter(
