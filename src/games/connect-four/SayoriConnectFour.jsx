@@ -174,14 +174,23 @@ export default function SayoriConnectFour() {
             </button>
           ))}
         </div>
-        {/* hiding for now */}
-        {/* {game.status === "finished" && (
-          <button className="c4-primary c4-rematch" onClick={() => requestRematch(session.code, session.uid)}>
-            Request rematch
+        {game.status === "finished" && (
+          <button
+            className="c4-primary c4-rematch"
+            disabled={!!room.rematch?.[session.role]}
+            onClick={() => run(() => requestRematch(session.code, session.uid))}
+          >
+            {room.rematch?.[session.role] ? "Request sent!" : "Request rematch"}
           </button>
-        )} */}
-        {room.rematch?.[session.role] && <p className="c4-muted">Rematch requested. Waiting for your friend...</p>}
-        {error && <p className="c4-error">{error}</p>}
+        )}
+
+        {room.rematch?.[session.role] && (
+          <p className="c4-muted">Rematch requested. Waiting for your friend...</p>
+        )}
+
+        {room.rematch?.[session.role === "host" ? "guest" : "host"] && (
+          <p className="c4-muted">Your opponent wants a rematch!</p>
+        )}
       </section>
     </main>
   );
