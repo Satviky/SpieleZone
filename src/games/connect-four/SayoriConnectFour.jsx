@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  auth,
-} from "../../multiplayer/firebase";
+// import {
+//   auth,
+// } from "../../multiplayer/firebase";
 import {
   createConnectFourRoom,
   joinConnectFourRoom,
@@ -32,9 +32,9 @@ export default function SayoriConnectFour() {
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const player = session && room
-    ? (session.role === "host" ? room.host : room.guest)
-    : null;
+  // const player = session && room
+  //   ? (session.role === "host" ? room.host : room.guest)
+  //   : null;
   const opponent = session && room
     ? (session.role === "host" ? room.guest : room.host)
     : null;
