@@ -4,7 +4,6 @@ import {
   onValue,
   ref,
   runTransaction,
-  serverTimestamp,
   set,
   update,
 } from "firebase/database";
@@ -70,37 +69,32 @@ export async function createDotsAndBoxesRoom(playerName) {
     const target = ref(db, `${ROOT}/${code}`);
 
     try {
-      const result = await runTransaction(
-        target,
-        (current) => {
-          if (current !== null) return;
+      // Check whether the generated room code is already in use.
+      // Use set() instead of a transaction at the room root.
+      const existing = await get(target);
+      if (existing.exists()) continue;
 
-          return {
-            public: {
-              hostUid: user.uid,
-              phase: "lobby",
-              createdAt: Date.now(),
-              players: {
-                [user.uid]: {
-                  uid: user.uid,
-                  name,
-                  online: true,
-                  joinedAt: Date.now(),
-                },
-              },
-              board: freshBoard(),
-              currentPlayerUid: user.uid,
-              playerOrder: [user.uid],
-              scores: { [user.uid]: 0 },
-              moveCount: 0,
-              moveRequests: {},
+      await set(target, {
+        public: {
+          hostUid: user.uid,
+          phase: "lobby",
+          createdAt: Date.now(),
+          players: {
+            [user.uid]: {
+              uid: user.uid,
+              name,
+              online: true,
+              joinedAt: Date.now(),
             },
-          };
+          },
+          board: freshBoard(),
+          currentPlayerUid: user.uid,
+          playerOrder: [user.uid],
+          scores: { [user.uid]: 0 },
+          moveCount: 0,
+          moveRequests: {},
         },
-        { applyLocally: false }
-      );
-
-      if (!result.committed) continue;
+      });
 
       const verify = await get(roomRef(code));
       const room = verify.val();
