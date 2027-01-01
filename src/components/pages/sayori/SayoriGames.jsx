@@ -224,10 +224,14 @@ export default function SayoriGames() {
           <span>More adventures ahead</span>
         </div>
 
-        <a href="https://www.gsatvik.in/shadowveil-studioz/sayori">
-          <strong>35+</strong>
+        <div>
+          <a href="https://www.gsatvik.in/shadowveil-studioz/sayori">
+            <strong>35+</strong>
+          </a>
+          <a href="https://www.gsatvik.in/shadowveil-studioz/sayori">
           <span>Games on Bot</span>
-        </a>
+          </a>
+        </div>
       </section>
 
       {/* FEATURED */}
