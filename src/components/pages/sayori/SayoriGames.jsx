@@ -3,7 +3,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  ArrowRight, ArrowUpRight, Search, Gamepad2, Swords, Grid3X3, Sparkles, Users, Ship, Trophy, Clock3, Shapes, Heart,
+  ArrowRight, ArrowUpRight, Search, Gamepad2, Swords, Grid3X3, Sparkles, Users, Ship, Clock3, Shapes, Heart,
 } from "lucide-react";
 import "./SayoriGames.css";
 
