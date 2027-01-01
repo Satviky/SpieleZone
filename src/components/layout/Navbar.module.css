@@ -1,100 +1,264 @@
-.pnavbar {
-  display: none;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
 }
 
 .navbar {
-  background-color: #000000;
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   width: 100%;
-  position: static;
+  min-height: 76px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 12px clamp(16px, 4vw, 48px);
+
+  background: rgba(14, 13, 27, 0.82);
+  border-bottom: 1px solid rgba(190, 170, 255, 0.12);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
+/* Brand */
 
-.navbar a {
-  color: #ffffff;
+.brand {
+  flex-shrink: 0;
+  color: #6bd5f2;
   text-decoration: none;
-  font-size: 1.1rem;
-  font-weight: 500;
-  transition: color 0.3s ease;
-  padding-inline: 2.5%;
+  font-size: 1.5rem;
+  font-weight: 850;
+  letter-spacing: -1px;
+  white-space: nowrap;
 }
 
-.navbar a:hover {
-  color: #38bdf8;
+.brand span {
+  color: #b99aff;
 }
 
-@media screen and (max-width: 770px) {
+/* Desktop navigation */
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(16px, 3vw, 44px);
+  min-width: 0;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(12px, 2vw, 30px);
+}
+
+.navLink,
+.dropdownButton {
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.dropdownButton{
+  color: #d4d0df;
+}
+.navLink{
+  color: rgb(132, 234, 132);
+}
+
+.navLink:hover,
+.dropdownButton:hover {
+  color: #c5a6ff;
+}
+
+/* More Games dropdown */
+
+.dropdown {
+  position: relative;
+}
+
+.dropdownButton {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.chevron {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+
+  min-width: 180px;
+  padding: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  background: rgba(24, 21, 43, 0.98);
+  border: 1px solid rgba(190, 170, 255, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+}
+
+.dropdownLink {
+  padding: 11px 13px;
+  color: #e1dced;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dropdownLink:hover {
+  background: rgba(160, 120, 255, 0.14);
+  color: #c5a6ff;
+}
+
+/* Sayori link */
+
+.sayoriLink {
+  flex-shrink: 0;
+  padding: 11px 20px;
+
+  color: #e9dcff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 750;
+  white-space: nowrap;
+
+  background: rgba(137, 99, 220, 0.18);
+  border: 1px solid rgba(180, 150, 255, 0.35);
+  border-radius: 12px;
+
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sayoriLink:hover {
+  background: rgba(137, 99, 220, 0.3);
+  border-color: rgba(190, 160, 255, 0.65);
+}
+
+/* Mobile menu button */
+
+.menuButton {
+  display: none;
+  flex-shrink: 0;
+
+  padding: 10px 16px;
+  color: #eee8ff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  background: rgba(137, 99, 220, 0.18);
+  border: 1px solid rgba(180, 150, 255, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Mobile dropdown panel */
+
+.mobileMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+  padding: 14px 20px 20px;
+
+  background: rgba(18, 16, 34, 0.97);
+  border-bottom: 1px solid rgba(190, 170, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.mobileMenu a {
+  padding: 12px 14px;
+  color: #e0dbea;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 9px;
+}
+
+.mobileMenu a:hover {
+  color: #c5a6ff;
+  background: rgba(160, 120, 255, 0.12);
+}
+
+.mobileDivider {
+  height: 1px;
+  margin: 8px 0;
+  background: rgba(190, 170, 255, 0.15);
+}
+
+.mobileMenu .mobileSayori {
+  color: #cdb4ff;
+  background: rgba(137, 99, 220, 0.15);
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
   .navbar {
+    gap: 14px;
+  }
+
+  .desktopNav {
+    gap: 16px;
+  }
+
+  .navLinks {
+    gap: 13px;
+  }
+
+  .navLink,
+  .dropdownButton {
+    font-size: 0.85rem;
+  }
+
+  .brand {
+    font-size: 1.3rem;
+  }
+
+  .sayoriLink {
+    padding: 10px 14px;
+    font-size: 0.88rem;
+  }
+}
+
+/* Switch to mobile before desktop navigation gets cramped */
+
+@media (max-width: 760px) {
+  .navbar {
+    min-height: 68px;
+    padding: 10px 18px;
+  }
+
+  .desktopNav {
     display: none;
   }
 
-  .pnavbar {
-    background-color: #000000;
-    padding: 1rem 1rem;
-    display: flex;
-    justify-content: space-around;
-    align-items:center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    width: 99vw;
-    position: static;
-  }
-
-  .pnbdd {
-    position: relative;
-    display: inline-block;
-  }
-
-  .pnbbtn {
-    padding: 10px 20px;
-    color: white;
-    border: none;
-    border-radius: 18px;
-    cursor: pointer;
-    background: linear-gradient(to bottom, #1C1B1A, #111);
-    box-shadow:
-      0 4px 0 #202020,
-      0 6px 10px rgba(0, 0, 0, 0.3);
-    transform: perspective(300px) translateZ(0);
-  }
-
-  .pnbmenu {
-    position: absolute;
-    top: 100%;
-    right: 1px;
-    background-color: #f9f9f9;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    border-radius: 6px;
-    z-index: 1;
-    min-width: 160px;
-  }
-
-  .ddmenu {
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(to bottom, #808080, #545454);
-  }
-
-  .pnbddls {
+  .menuButton {
     display: block;
-    padding: 12px 16px;
-    color: #ccc;
-    text-decoration: none;
-    font-weight:bold;
   }
-
-  .pnavbar>a {
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-.pnavbar a:hover {
-  color: #38bdf8;
-}
 }

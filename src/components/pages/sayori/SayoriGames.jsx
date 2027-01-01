@@ -95,7 +95,7 @@ function GameCard({ game }) {
         </div>
 
         <span className="sg-card-featured">
-          <Sparkles size={12} /> FEATURED
+          🚀 FEATURED
         </span>
       </div>
 
@@ -158,8 +158,7 @@ export default function SayoriGames() {
             transition={{ duration: 0.5 }}
           >
             <div className="sg-eyebrow">
-              <Sparkles size={14} />
-              SHADOWVEIL STUDIOZ PRESENTS
+              🚀 SHADOWVEIL STUDIOZ PRESENTS
             </div>
 
             <h1 className="sg-hero-title">
@@ -224,13 +223,11 @@ export default function SayoriGames() {
           <strong>∞</strong>
           <span>More adventures ahead</span>
         </div>
-        
-        <div>
-          <a href="https://www.gsatvik.in/shadowveil-studioz/sayori">
+
+        <a href="https://www.gsatvik.in/shadowveil-studioz/sayori">
           <strong>35+</strong>
           <span>Games on Bot</span>
-          </a>
-        </div>
+        </a>
       </section>
 
       {/* FEATURED */}

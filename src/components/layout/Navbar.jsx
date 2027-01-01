@@ -1,56 +1,124 @@
-import { Link } from 'react-router-dom';
-import { useState } from 'react';
+
+import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import styles from './Navbar.module.css';
 
 function trackGameStart(gameName) {
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     window.gtag('event', 'game_start', {
-      game_name: gameName
+      game_name: gameName,
     });
-    console.log('GA4 Event: game_start, Game:', gameName);
-  } else {
-    console.warn('gtag function not found. GA4 tracking may not be set up correctly.');
   }
 }
 
+const games = [
+  { name: '2048', path: '/tzfe', tracking: '2048' },
+  { name: 'Snake Game', path: '/Snake', tracking: 'Snake' },
+  { name: 'Hangman', path: '/HangMan', tracking: 'hangman' },
+  { name: 'Ghost Code', path: '/ghost-code' },
+  { name: 'Memory Puzzle', path: '/memory', tracking: 'memorypuzzle' },
+];
 
 export default function Navbar() {
-
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setOpen(false);
+    setMoreOpen(false);
+  }, [location.pathname]);
+
+  const gameLink = (game, className = '') => (
+    <Link
+      key={game.path}
+      to={game.path}
+      className={className}
+      onClick={() => {
+        if (game.tracking) trackGameStart(game.tracking);
+        setOpen(false);
+        setMoreOpen(false);
+      }}
+    >
+      {game.name}
+    </Link>
+  );
 
   return (
-    <>
+    <header className={styles.header}>
       <nav className={styles.navbar}>
-        <Link title="Link to Homepage" to="/">Home</Link>
-        <Link title="2048 game" to="/tzfe" onClick={() => trackGameStart('2048')}>2048</Link>
-        <Link title="Nostalgic Snake game" to="/Snake" onClick={() => trackGameStart('Snake')}>Snake Game</Link>
-        <Link title="Not so Classic Hangman" to="/HangMan" onClick={() => trackGameStart('hangman')}>Hangman</Link>
-        <Link title="New and Unique typing game" to="/ghost-code">Ghost Code</Link>
-        <Link title="Simple Old School Memory Test" to="/memory" onClick={() => trackGameStart('memorypuzzle')}>Memory Puzzle</Link>
+        <Link to="/" className={styles.brand} onClick={() => setOpen(false)}>
+          Spiele<span>Zone</span>
+        </Link>
+
+        {/* Desktop navigation */}
+        <div className={styles.desktopNav}>
+          <div className={styles.navLinks}>
+            <Link to="/" className={styles.navLink}>
+              Home
+            </Link>
+
+            {gameLink(games[0], styles.navLink)}
+            {gameLink(games[1], styles.navLink)}
+            {gameLink(games[2], styles.navLink)}
+
+            <div className={styles.dropdown}>
+              <button
+                type="button"
+                className={styles.dropdownButton}
+                onClick={() => setMoreOpen(!moreOpen)}
+                aria-expanded={moreOpen}
+              >
+                More Games
+              </button>
+
+              {moreOpen && (
+                <div className={styles.dropdownMenu}>
+                  {games.slice(3).map((game) =>
+                    gameLink(game, styles.dropdownLink)
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <Link to="/sayori/games" className={styles.sayoriLink}>
+            Sayori
+          </Link>
+        </div>
+
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          className={styles.menuButton}
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+        >
+          {open ? 'Close' : 'Menu'}
+        </button>
       </nav>
 
+      {/* Mobile navigation */}
+      {open && (
+        <div className={styles.mobileMenu}>
+          <Link to="/" onClick={() => setOpen(false)}>
+            Home
+          </Link>
 
-      <nav className={styles.pnavbar}>
-        <Link title="Link to Homepage" to="/">Home</Link>
-        <Link title="Nostalgic Snake game" to="/Snake" onClick={() => trackGameStart('Snake')}>Snake Game</Link>
-        <div className={styles.pnbdd}>
-          <button className={styles.pnbbtn} onClick={() => setOpen(!open)}  >
-            More Games
-          </button>
-          {open && (
-            <div className={styles.pnbmenu}>
-              <div className={styles.ddmenu}>
-                <a href="/tzfe" className={styles.pnbddls}>2048</a>
-              <a href="/HangMan" className={styles.pnbddls}>Hangman</a>
-              <a href="/ghost-code" className={styles.pnbddls}>Ghost Code</a>
-              <a href="/memory" className={styles.pnbddls}>Memory Puzzle</a>
-            </div>
-            </div>
-          )}
-      </div>
+          {games.map((game) => gameLink(game, styles.mobileLink))}
 
-    </nav >
+          <div className={styles.mobileDivider} />
 
-    </>
+          <Link
+            to="/sayori/games"
+            className={styles.mobileSayori}
+            onClick={() => setOpen(false)}
+          >
+            Sayori
+          </Link>
+        </div>
+      )}
+    </header>
   );
 }
