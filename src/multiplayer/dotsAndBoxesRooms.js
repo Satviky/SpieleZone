@@ -59,7 +59,8 @@ export async function createDotsAndBoxesRoom(playerName) {
       },
     });
     const verify = await get(target);
-    if (verify.exists() && verify.val()?.hostUid === user.uid) {
+    // if (verify.exists() && verify.val()?.hostUid === user.uid) {
+    if (verify.exists() && verify.val()?.public?.hostUid === user.uid) {
       await presence(code, user.uid);
       return { code, uid: user.uid, role: "host" };
     }
