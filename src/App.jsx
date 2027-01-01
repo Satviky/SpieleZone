@@ -37,6 +37,7 @@ import NeonDodge3D from './components/games/neondodge/neondodge.jsx';
 import Connect4 from './games/connect-four/SayoriConnectFour.jsx'
 import Battleship from './games/battleship/Battleship.jsx'
 import NamePlaceAnimalThing from './games/name-place-animal-thing/NamePlaceAnimalThing.jsx'
+import DotsAndBoxes from './games/dots-and-boxes/DotsAndBoxes.jsx';
 
 // Optional: 404 Page (to catch unmatched routes)
 const NotFound = () => (
@@ -150,6 +151,7 @@ function App() {
             <Route path="/sayori/games/connet4" element={<Connect4 />} />
             <Route path="/sayori/games/battleship" element={<Battleship />} />
             <Route path="/sayori/games/npat" element={<NamePlaceAnimalThing />} />
+            <Route path="/sayori/games/dab" element={<DotsAndBoxes />} />
 
             {/* Other pages */}
             <Route path="/about-us" element={<AboutUs />} />
