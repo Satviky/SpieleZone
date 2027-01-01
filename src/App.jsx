@@ -22,7 +22,7 @@ import HomeDE from './components/pages/de-home.jsx';
 import GCintro from './components/games/ghost-code/GhostCodeIntro.jsx';
 import Caa from './components/pages/credits.jsx';
 import Test from './components/games/test/test.jsx';
-
+import SayoriGames from './components/pages/sayori/SayoriGames.jsx';
 // Games
 import Game2048 from './components/games/game-2048/Game2048.jsx';
 import SnakeGame from './components/games/snake/SnakeGame.jsx';
@@ -140,6 +140,7 @@ function App() {
             <Route path="/test" element={<Test />} />
 
             {/* kaddu */}
+            <Route path="/sayori/games" element={<SayoriGames />} />
             <Route path="/sayori/games/c4" element={<Connect4 />} />
             <Route path="/sayori/games/connet4" element={<Connect4 />} />
             <Route path="/sayori/games/battleship" element={<Battleship />} />

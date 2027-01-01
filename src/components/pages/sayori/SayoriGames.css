@@ -1,0 +1,812 @@
+.sayori-games {
+    --sg-bg: #0d0b13;
+    --sg-panel: #15121e;
+    --sg-panel-hover: #1d1829;
+    --sg-purple: #a78bfa;
+    --sg-purple-light: #c4b5fd;
+    --sg-text: #f5f2fa;
+    --sg-muted: #a49bad;
+    --sg-border: rgba(196, 181, 253, 0.13);
+
+    background: var(--sg-bg);
+    color: var(--sg-text);
+    min-height: 100vh;
+    padding: 0 6%;
+    overflow: hidden;
+    font-family: inherit;
+}
+
+.sayori-games * {
+    box-sizing: border-box;
+}
+
+.sayori-games a {
+    text-decoration: none;
+}
+
+.sg-hero {
+    position: relative;
+    min-height: 490px;
+    display: flex;
+    align-items: center;
+    padding: 65px 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 62%;
+}
+
+.sg-eyebrow,
+.sg-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sg-purple-light);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.sg-eyebrow {
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid var(--sg-border);
+    border-radius: 30px;
+    padding: 10px 14px;
+}
+
+.sg-hero h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.06;
+    letter-spacing: -3px;
+    font-weight: 850;
+    margin: 28px 0 18px;
+}
+
+.sg-hero h1 span,
+.sg-section-heading h2 span {
+    color: var(--sg-purple);
+}
+
+.sg-hero-description {
+    color: var(--sg-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 450px;
+}
+
+.sg-hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.sg-primary-button,
+.sg-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.sg-primary-button {
+    color: #151020;
+    background: var(--sg-purple-light);
+}
+
+.sg-primary-button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.sg-secondary-button {
+    color: var(--sg-text);
+    border: 1px solid var(--sg-border);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.sg-secondary-button:hover {
+    border-color: var(--sg-purple);
+    background: rgba(167, 139, 250, 0.08);
+}
+
+.sg-hero-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 36px;
+}
+
+.sg-hero-note span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--sg-muted);
+    font-size: 11px;
+}
+
+.sg-hero-note svg {
+    color: var(--sg-purple);
+}
+
+.sg-hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+.sg-glow-one {
+    width: 360px;
+    height: 360px;
+    background: rgba(124, 58, 237, 0.18);
+    right: 10%;
+    top: -100px;
+}
+
+.sg-glow-two {
+    width: 250px;
+    height: 250px;
+    background: rgba(219, 39, 119, 0.09);
+    right: 25%;
+    bottom: -150px;
+}
+
+.sg-hero-decoration {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 310px;
+    height: 310px;
+}
+
+.sg-decoration-circle,
+.sg-decoration-ring {
+    position: absolute;
+    border-radius: 50%;
+    inset: 35px;
+}
+
+.sg-decoration-circle {
+    background: linear-gradient(145deg, #31204e, #151020);
+    box-shadow: 0 0 80px rgba(167, 139, 250, 0.15);
+}
+
+.sg-decoration-ring {
+    inset: 5px;
+    border: 1px solid rgba(196, 181, 253, 0.2);
+}
+
+.sg-floating-card {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--sg-border);
+    background: rgba(28, 22, 42, 0.94);
+    border-radius: 13px;
+    box-shadow: 0 15px 45px #0005;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: white;
+}
+
+.sg-floating-card svg {
+    color: var(--sg-purple-light);
+}
+
+.sg-float-one {
+    top: 65px;
+    left: -20px;
+    transform: rotate(-7deg);
+}
+
+.sg-float-two {
+    right: -20px;
+    bottom: 60px;
+    transform: rotate(6deg);
+}
+
+.sg-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--sg-border);
+    padding: 28px 0;
+    gap: 20px;
+}
+
+.sg-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+}
+
+.sg-stats strong {
+    font-size: 27px;
+    color: var(--sg-purple-light);
+}
+
+.sg-stats span {
+    color: var(--sg-muted);
+    font-size: 11px;
+}
+
+.sg-section {
+    padding: 65px 0;
+    scroll-margin-top: 30px;
+}
+
+.sg-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.sg-section-heading h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    margin: 10px 0;
+    letter-spacing: -1px;
+}
+
+.sg-section-heading p {
+    color: var(--sg-muted);
+    font-size: 13px;
+}
+
+.sg-heading-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--sg-border);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--sg-purple);
+    background: rgba(167, 139, 250, 0.07);
+}
+
+.sg-game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.sg-game-card {
+    overflow: hidden;
+    border: 1px solid var(--sg-border);
+    border-radius: 17px;
+    background: var(--sg-panel);
+    transition: border-color 0.25s;
+}
+
+.sg-game-card:hover {
+    border-color: rgba(196, 181, 253, 0.5);
+}
+
+.sg-card-art {
+    height: 210px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.sg-blue .sg-card-art {
+    background: linear-gradient(135deg, #101f37, #17436a);
+}
+
+.sg-pink .sg-card-art {
+    background: linear-gradient(135deg, #301a3c, #632d62);
+}
+
+.sg-art-glow {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    filter: blur(40px);
+}
+
+.sg-art-icon {
+    position: relative;
+    z-index: 1;
+    color: white;
+    opacity: 0.9;
+    filter: drop-shadow(0 10px 20px #0007);
+}
+
+.sg-card-category,
+.sg-card-featured {
+    position: absolute;
+    top: 15px;
+    padding: 7px 10px;
+    border-radius: 30px;
+    background: rgba(10, 10, 20, 0.65);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.sg-card-category {
+    left: 15px;
+}
+
+.sg-card-featured {
+    right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #e0d4ff;
+}
+
+.sg-card-content {
+    padding: 21px;
+}
+
+.sg-card-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10px;
+    color: var(--sg-muted);
+}
+
+.sg-card-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sg-available {
+    color: #86dca9 !important;
+}
+
+.sg-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #70d99c;
+}
+
+.sg-card-content h3 {
+    font-size: 23px;
+    margin: 19px 0 8px;
+}
+
+.sg-card-content p {
+    color: var(--sg-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 43px;
+}
+
+.sg-play-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--sg-purple-light);
+    font-size: 12px;
+    font-weight: 800;
+    border-top: 1px solid var(--sg-border);
+    padding-top: 17px;
+    margin-top: 18px;
+}
+
+.sg-play-link:hover {
+    color: white;
+}
+
+.sg-filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.sg-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sg-categories button {
+    background: #171321;
+    border: 1px solid var(--sg-border);
+    color: var(--sg-muted);
+    padding: 10px 14px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.sg-categories button:hover,
+.sg-categories button.active {
+    color: white;
+    background: rgba(167, 139, 250, 0.16);
+    border-color: var(--sg-purple);
+}
+
+.sg-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 13px;
+    background: #171321;
+    border: 1px solid var(--sg-border);
+    border-radius: 10px;
+    color: var(--sg-muted);
+}
+
+.sg-search input {
+    width: 145px;
+    color: white;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+
+.sg-search input::placeholder {
+    color: #81788f;
+}
+
+.sg-empty {
+    text-align: center;
+    padding: 55px 20px;
+    border: 1px dashed var(--sg-border);
+    border-radius: 15px;
+    color: var(--sg-muted);
+}
+
+.sg-empty svg {
+    color: var(--sg-purple);
+}
+
+.sg-empty h3 {
+    color: white;
+}
+
+.sg-coming {
+    border-top: 1px solid var(--sg-border);
+}
+
+.sg-coming-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.sg-coming-card {
+    position: relative;
+    display: flex;
+    gap: 17px;
+    align-items: flex-start;
+    padding: 23px;
+    background: var(--sg-panel);
+    border: 1px solid var(--sg-border);
+    border-radius: 15px;
+}
+
+.sg-coming-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--sg-purple-light);
+    background: rgba(167, 139, 250, 0.1);
+}
+
+.sg-coming-label {
+    color: var(--sg-purple);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.sg-coming-card h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.sg-coming-card p {
+    font-size: 11px;
+    color: var(--sg-muted);
+    line-height: 1.7;
+}
+
+.sg-coming-sparkle {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    color: var(--sg-purple);
+    opacity: 0.5;
+}
+
+.sg-footer-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 38px;
+    border: 1px solid var(--sg-border);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 90% 20%, rgba(124, 58, 237, .2), transparent 55%),
+        #171321;
+    margin-bottom: 40px;
+}
+
+.sg-footer-banner h2 {
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.sg-footer-banner p {
+    color: var(--sg-muted);
+    font-size: 12px;
+}
+
+.sg-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px 0;
+    border-top: 1px solid var(--sg-border);
+    color: var(--sg-muted);
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .sg-hero-content {
+        width: 75%;
+    }
+
+    .sg-hero-decoration {
+        right: -120px;
+        opacity: 0.5;
+    }
+
+    .sg-filter-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sg-search,
+    .sg-search input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .sayori-games {
+        padding: 0 18px;
+    }
+
+    .sg-hero {
+        min-height: 430px;
+        padding: 55px 0;
+    }
+
+    .sg-hero-content {
+        width: 100%;
+    }
+
+    .sg-hero h1 {
+        font-size: 45px;
+        letter-spacing: -2px;
+    }
+
+    .sg-hero-description {
+        font-size: 13px;
+    }
+
+    .sg-hero-decoration {
+        right: -190px;
+        opacity: 0.18;
+    }
+
+    .sg-hero-note {
+        gap: 12px;
+    }
+
+    .sg-hero-note span {
+        font-size: 9px;
+    }
+
+    .sg-stats {
+        gap: 8px;
+    }
+
+    .sg-stats strong {
+        font-size: 22px;
+    }
+
+    .sg-stats span {
+        font-size: 9px;
+    }
+
+    .sg-section {
+        padding: 45px 0;
+    }
+
+    .sg-game-grid,
+    .sg-coming-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sg-card-art {
+        height: 180px;
+    }
+
+    .sg-section-heading h2 {
+        font-size: 27px;
+    }
+
+    .sg-heading-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .sg-footer-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px 20px;
+    }
+
+    .sg-footer-banner h2 {
+        font-size: 23px;
+    }
+
+    .sg-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sayori-games *,
+    .sayori-games *::before,
+    .sayori-games *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+
+/* =================================
+   SAYORI HERO - LAVENDER IDENTITY
+================================= */
+
+.sayori-games .sg-hero-title {
+    color: #D8C7FF !important;
+    background: none !important;
+    -webkit-text-fill-color: #D8C7FF !important;
+
+    font-weight: 900;
+    letter-spacing: -3px;
+
+    text-shadow:
+        0 0 15px rgba(196, 181, 253, 0.15),
+        0 0 35px rgba(167, 139, 250, 0.12);
+
+    line-height: 1.08;
+}
+
+.sayori-games .sg-hero-title span {
+    color: #B99AFF !important;
+    background: none !important;
+    -webkit-text-fill-color: #B99AFF !important;
+
+    text-shadow:
+        0 0 15px rgba(185, 154, 255, 0.3),
+        0 0 35px rgba(185, 154, 255, 0.15);
+}
+
+
+.sg-card-categories {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  z-index: 2;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sg-card-categories .sg-card-category {
+  position: static;
+  display: inline-flex;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(10,10,20,0.7);
+  backdrop-filter: blur(10px);
+  color: #E5D9FF;
+  border-radius: 30px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+
+/* SAYORI image*/
+
+.sg-decoration-circle {
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at center,
+            #34234E 0%,
+            #211832 55%,
+            #151020 100%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sg-sayori-image {
+    position: relative;
+    left:15px;
+    bottom: 10px;
+    z-index: 1;
+    border-radius: 10em;
+
+    width: 95%;
+    height: 95%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    filter:
+        drop-shadow(0 10px 25px rgba(167, 139, 250, 0.2));
+
+    transition: transform 0.4s ease;
+}
+
+.sg-hero-decoration:hover .sg-sayori-image {
+    transform: scale(1.04);
+}
+
+/* Softer lavender decorative ring */
+
+.sg-decoration-ring {
+    border-color: rgba(196, 181, 253, 0.22);
+}
+
+/* Replace any remaining cyan-looking hero accents */
+
+.sg-hero-glow.sg-glow-one {
+    background: rgba(139, 92, 246, 0.16);
+}
+
+.sg-hero-glow.sg-glow-two {
+    background: rgba(192, 132, 252, 0.10);
+}
