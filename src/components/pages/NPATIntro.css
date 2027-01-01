@@ -1,0 +1,368 @@
+
+.npat-intro {
+  --npat-bg: #090812;
+  --npat-accent: #a78bfa;
+  background: var(--npat-bg);
+  color: #f5f3ff;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.npat-hero {
+  min-height: 590px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 90px 9%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 45%, #39215d 0%, transparent 48%),
+    linear-gradient(130deg, #100b20, #090812);
+}
+
+.npat-hero-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: #8b5cf6;
+  filter: blur(170px);
+  opacity: .2;
+  right: 15%;
+  top: 15%;
+}
+
+.npat-hero-content {
+  max-width: 680px;
+  position: relative;
+  z-index: 2;
+}
+
+.npat-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #c4b5fd;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.npat-hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5.6rem);
+  color: #8b66fa;
+  line-height: 1.06;
+  font-weight: 900;
+  letter-spacing: -3px;
+  margin: 0;
+      text-shadow: 0 0 5px #98fcbbab, 0 0 10px #00ff2f81;
+}
+
+.npat-hero h1 span {
+  color: #7049e3;
+}
+
+.npat-tagline {
+  font-size: 19px;
+  color: #ddd6fe;
+  margin-top: 25px;
+  font-weight: 600;
+}
+
+.npat-description {
+  color: #aaa3b9;
+  line-height: 1.9;
+  max-width: 570px;
+  margin: 16px 0 28px;
+}
+
+.npat-play-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 25px;
+  border-radius: 12px;
+  color: rgb(148, 239, 148);
+  text-decoration: none;
+  font-weight: 800;
+  background: linear-gradient(120deg, #8b5cf6, #6d28d9);
+  box-shadow: 0 8px 30px #8b5cf640;
+  transition: .25s ease;
+}
+
+.npat-play-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px #8b5cf670;
+  color: white;
+}
+
+.npat-hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 35px;
+  color: #aaa3b9;
+  font-size: 12px;
+}
+
+.npat-hero-note span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.npat-letter-art {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.npat-letter {
+  position: absolute;
+  width: 115px;
+  height: 135px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff25;
+  border-radius: 22px;
+  font-size: 85px;
+  font-weight: 900;
+  box-shadow: 0 20px 60px #0006;
+  backdrop-filter: blur(12px);
+  animation: npatFloat 4s ease-in-out infinite;
+}
+
+.npat-letter-one {
+  background: #8b5cf640;
+  top: 10px;
+  left: 30px;
+  transform: rotate(-12deg);
+}
+
+.npat-letter-two {
+  background: #ec489940;
+  top: 30px;
+  right: 5px;
+  transform: rotate(12deg);
+  animation-delay: .5s;
+}
+
+.npat-letter-three {
+  background: #0ea5e940;
+  bottom: 10px;
+  left: 20px;
+  transform: rotate(10deg);
+  animation-delay: 1s;
+}
+
+.npat-letter-four {
+  background: #10b98140;
+  bottom: 20px;
+  right: 15px;
+  transform: rotate(-10deg);
+  animation-delay: 1.5s;
+}
+
+@keyframes npatFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+.npat-section,
+.npat-how {
+  padding: 90px 9%;
+}
+
+.npat-section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.npat-section-heading > span {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.npat-section-heading h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 12px 0;
+  font-weight: 800;
+}
+
+.npat-section-heading p {
+  color: #a8a2b5;
+}
+
+.npat-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.npat-category {
+  position: relative;
+  padding: 28px 23px;
+  border: 1px solid #ffffff15;
+  border-radius: 18px;
+  background: #ffffff06;
+  transition: .25s ease;
+}
+
+.npat-category:hover {
+  transform: translateY(-7px);
+  border-color: #a78bfa70;
+}
+
+.npat-category > span {
+  color: #777084;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.npat-category-icon {
+  font-size: 38px;
+  margin: 22px 0 12px;
+}
+
+.npat-category h3 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.npat-category p {
+  color: #aaa3b9;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.npat-name { border-top: 3px solid #a78bfa; }
+.npat-place { border-top: 3px solid #38bdf8; }
+.npat-animal { border-top: 3px solid #f472b6; }
+.npat-thing { border-top: 3px solid #34d399; }
+
+.npat-how {
+  background: #100d1b;
+}
+
+.npat-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.npat-steps article {
+  border-left: 2px solid #8b5cf6;
+  padding: 8px 18px;
+}
+
+.npat-steps article > span {
+  color: #a78bfa;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.npat-steps h3 {
+  margin: 15px 0 8px;
+}
+
+.npat-steps p {
+  color: #aaa3b9;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.npat-final-cta {
+  margin: 70px 9%;
+  padding: 65px 25px;
+  border: 1px solid #a78bfa40;
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at top, #48277770, transparent 70%),
+    #151020;
+  text-align: center;
+}
+
+.npat-final-cta > svg {
+  color: #c4b5fd;
+}
+
+.npat-final-cta h2 {
+  font-size: clamp(1.7rem, 4vw, 2.8rem);
+  margin: 20px 0 12px;
+}
+
+.npat-final-cta p {
+  color: #aaa3b9;
+  margin-bottom: 28px;
+}
+
+.npat-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 25px 9%;
+  border-top: 1px solid #ffffff12;
+  color: #777084;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 850px) {
+  .npat-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 75px 7%;
+  }
+
+  .npat-letter-art {
+    align-self: center;
+    margin-top: 45px;
+    transform: scale(.85);
+  }
+
+  .npat-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .npat-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .npat-hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .npat-category-grid,
+  .npat-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .npat-letter-art {
+    transform: scale(.75);
+    transform-origin: top center;
+    margin-bottom: -65px;
+  }
+
+  .npat-section,
+  .npat-how {
+    padding: 65px 7%;
+  }
+
+  .npat-final-cta {
+    margin: 45px 5%;
+  }
+
+  .npat-footer {
+    flex-direction: column;
+  }
+}

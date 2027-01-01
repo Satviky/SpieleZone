@@ -36,6 +36,21 @@ const games = [
     href: "/sayori/games/c4",
     featured: true,
   },
+
+  {
+    id: "name-place-animal-thing",
+    title: "Name, Place, Animal, Thing",
+    description:
+      "A nostalgic word game! Race against time, think fast, and test your vocabulary with friends.",
+    categories: ["Simple Fun", "Multiplayer"],
+    players: "2+ Players",
+    status: "Available",
+    icon: Shapes,
+    color: "pink",
+    href: "/sayori/games/npat",
+    featured: true,
+  },
+
 ];
 
 const comingSoon = [
@@ -203,11 +218,11 @@ export default function SayoriGames() {
 
           <div className="sg-decoration-circle" />
           <a href="https://www.gsatvik.in/shadowveil-studioz/sayori">
-          <img
-            src="https://www.gsatvik.in/images/sayori/Sayori-spiderman-outfit.png"
-            alt="Sayori"
-            className="sg-sayori-image"
-          />
+            <img
+              src="https://www.gsatvik.in/images/sayori/Sayori-spiderman-outfit.png"
+              alt="Sayori"
+              className="sg-sayori-image"
+            />
           </a>
           <div className="sg-decoration-ring" />
         </div>
@@ -231,7 +246,7 @@ export default function SayoriGames() {
             <strong>35+</strong>
           </a>
           <a href="https://www.gsatvik.in/shadowveil-studioz/sayori">
-          <span>Games on Bot</span>
+            <span>Games on Bot</span>
           </a>
         </div>
       </section>

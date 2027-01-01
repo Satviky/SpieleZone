@@ -14,6 +14,7 @@ import AboutUs from './components/pages/AboutPage.jsx';
 import CU from './components/pages/ContactPage.jsx';
 import Prpo from './components/PrivacyPolicy.jsx';
 import Home2 from './components/pages/home2.jsx'
+import NPATIntro from './components/pages/Npat.jsx';
 // language
 import HomeDE from './components/pages/de-home.jsx';
 
@@ -139,6 +140,9 @@ function App() {
             <Route path="/bounce" element={<BounceGame />} />
             <Route path="/NeonDodge3D" element={<NeonDodge3D />} />
             <Route path="/test" element={<Test />} />
+
+
+            <Route path="/npat" element={<NPATIntro />} />
 
             {/* kaddu */}
             <Route path="/sayori/games" element={<SayoriGames />} />
