@@ -202,11 +202,13 @@ export default function SayoriGames() {
           </div>
 
           <div className="sg-decoration-circle" />
+          <a href="https://www.gsatvik.in/shadowveil-studioz/sayori">
           <img
             src="https://www.gsatvik.in/images/sayori/Sayori-spiderman-outfit.png"
             alt="Sayori"
             className="sg-sayori-image"
           />
+          </a>
           <div className="sg-decoration-ring" />
         </div>
       </section>
