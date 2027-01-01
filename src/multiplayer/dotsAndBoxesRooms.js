@@ -12,7 +12,7 @@ import { db, ensureAnonymousAuth } from "./firebase";
 
 const ROOT = "sayoriDotsAndBoxes/rooms";
 const DOTS = 7;
-const BOXES = DOTS - 1;
+// const BOXES = DOTS - 1;
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 export function makeDotsAndBoxesCode(length = 6) {
