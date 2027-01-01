@@ -34,6 +34,8 @@ import NeonDodge3D from './components/games/neondodge/neondodge.jsx';
 
 // importing Kaddu ke karnaame
 import Connect4 from './games/connect-four/SayoriConnectFour.jsx'
+import Battleship from './games/battleship/Battleship.jsx'
+
 // Optional: 404 Page (to catch unmatched routes)
 const NotFound = () => (
   <div className="text-center text-white py-20 text-2xl">
@@ -139,6 +141,8 @@ function App() {
 
             {/* kaddu */}
             <Route path="/sayori/games/c4" element={<Connect4 />} />
+            <Route path="/sayori/games/connet4" element={<Connect4 />} />
+            <Route path="/sayori/games/battleship" element={<Battleship />} />
 
             {/* Other pages */}
             <Route path="/about-us" element={<AboutUs />} />
