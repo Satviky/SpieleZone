@@ -16,7 +16,9 @@ const games = [
   { name: 'Snake Game', path: '/Snake', tracking: 'Snake' },
   { name: 'Hangman', path: '/HangMan', tracking: 'hangman' },
   { name: 'Ghost Code', path: '/ghost-code' },
+  { name: 'Name Place Animal Thing', path: '/npat', tracking: 'name-place-animal-thing' },
   { name: 'Memory Puzzle', path: '/memory', tracking: 'memorypuzzle' },
+  { name: 'NeonDodge3d', path: '/neondodge3d', tracking: 'neondodge3d' },
 ];
 
 export default function Navbar() {
