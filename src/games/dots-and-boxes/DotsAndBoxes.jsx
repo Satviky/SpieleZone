@@ -36,13 +36,29 @@ export default function DotsAndBoxes() {
 
   // The host browser is the room's move arbiter. Every client can submit a request;
   // only the host applies a validated move to the authoritative board.
+const applyingMoveRef = React.useRef(null);
+
   useEffect(() => {
     if (!session || !room || room.hostUid !== session.uid || room.phase !== "playing") return undefined;
-    const pending = Object.entries(room.moveRequests || {}).filter(([, move]) => move?.uid === room.currentPlayerUid);
-    if (pending.length) {
-      const [moveId, move] = pending.sort((a, b) => Number(a[1].createdAt || 0) - Number(b[1].createdAt || 0))[0];
-      hostApplyDotsAndBoxesMove(session.code, session.uid, moveId, move).catch((e) => setError(e?.message || "Couldn't apply that move."));
-    }
+
+    const pending = Object.entries(room.moveRequests || {})
+      .filter(([, move]) => move?.uid === room.currentPlayerUid)
+      .sort((a, b) => Number(a[1]?.createdAt || 0) - Number(b[1]?.createdAt || 0));
+
+    if (!pending.length) return undefined;
+
+    const [moveId] = pending[0];
+    if (applyingMoveRef.current === moveId) return undefined;
+
+    applyingMoveRef.current = moveId;
+    hostApplyDotsAndBoxesMove(session.code, session.uid, moveId)
+      .catch((e) => setError(e?.message || "Couldn't apply that move."))
+      .finally(() => {
+        if (applyingMoveRef.current === moveId) {
+          applyingMoveRef.current = null;
+        }
+      });
+
     return undefined;
   }, [session, room]);
 
