@@ -66,11 +66,11 @@ export async function createDotsAndBoxesRoom(playerName) {
 
   for (let attempt = 0; attempt < 10; attempt += 1) {
     const code = makeDotsAndBoxesCode();
-const target = ref(db, `${ROOT}/${code}`);
+const target = roomRef(code);
 const publicTarget = ref(db, `${ROOT}/${code}/public`);
 
 try {
-  const existing = await get(publicTarget);
+  const existing = await get(target);
       if (existing.exists()) continue;
 
       await set(target, {
