@@ -1,11 +1,7 @@
 import {
   get,
-  onDisconnect,
-  onValue,
-  ref,
-  runTransaction,
-  set,
-  update,
+  onDisconnect, onValue,
+  ref, runTransaction, set, update,
 } from "firebase/database";
 import { db, ensureAnonymousAuth } from "./firebase";
 
@@ -66,7 +62,10 @@ export async function createDotsAndBoxesRoom(playerName) {
 
   for (let attempt = 0; attempt < 10; attempt += 1) {
     const code = makeDotsAndBoxesCode();
-    const target = roomRef(code);
+
+const target = roomRef(code);
+// const publicTarget = ref(db, `${ROOT}/${code}/public`);
+
 
     try {
       const existing = await get(target);
