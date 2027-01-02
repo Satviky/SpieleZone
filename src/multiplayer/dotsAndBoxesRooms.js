@@ -426,8 +426,8 @@ export async function hostApplyDotsAndBoxesMove(
     { applyLocally: false }
   );
 
-  if (!result.committed) {
-    // The host can remove stale or invalid requests.
+if (!result.committed) {
+    console.warn("Move transaction aborted:", { code, moveId });
     await set(moveRequestRef(code, moveId), null);
     return false;
   }
