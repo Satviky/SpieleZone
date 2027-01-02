@@ -66,12 +66,11 @@ export async function createDotsAndBoxesRoom(playerName) {
 
   for (let attempt = 0; attempt < 10; attempt += 1) {
     const code = makeDotsAndBoxesCode();
-    const target = ref(db, `${ROOT}/${code}`);
+const target = ref(db, `${ROOT}/${code}`);
+const publicTarget = ref(db, `${ROOT}/${code}/public`);
 
-    try {
-      // Check whether the generated room code is already in use.
-      // Use set() instead of a transaction at the room root.
-      const existing = await get(target);
+try {
+  const existing = await get(publicTarget);
       if (existing.exists()) continue;
 
       await set(target, {
