@@ -106,7 +106,11 @@ try {
 
       return { code, uid: user.uid, role: "host" };
     } catch (error) {
-      if (error?.code === "PERMISSION_DENIED") {
+  console.error("[DOTS AND BOXES] Room creation error:", {
+    code: error?.code,
+    message: error?.message,
+    uid: user?.uid,
+  }); {
         throw new Error(
           "Firebase denied room creation. Check the Dots and Boxes Realtime Database rules."
         );
