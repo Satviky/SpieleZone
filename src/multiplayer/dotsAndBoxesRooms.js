@@ -66,36 +66,33 @@ export async function createDotsAndBoxesRoom(playerName) {
 
   for (let attempt = 0; attempt < 10; attempt += 1) {
     const code = makeDotsAndBoxesCode();
-const target = roomRef(code);
-const publicTarget = ref(db, `${ROOT}/${code}/public`);
+    const target = roomRef(code);
 
-try {
-  const existing = await get(target);
+    try {
+      const existing = await get(target);
       if (existing.exists()) continue;
 
       await set(target, {
-        public: {
-          hostUid: user.uid,
-          phase: "lobby",
-          createdAt: Date.now(),
-          players: {
-            [user.uid]: {
-              uid: user.uid,
-              name,
-              online: true,
-              joinedAt: Date.now(),
-            },
+        hostUid: user.uid,
+        phase: "lobby",
+        createdAt: Date.now(),
+        players: {
+          [user.uid]: {
+            uid: user.uid,
+            name,
+            online: true,
+            joinedAt: Date.now(),
           },
-          board: freshBoard(),
-          currentPlayerUid: user.uid,
-          playerOrder: [user.uid],
-          scores: { [user.uid]: 0 },
-          moveCount: 0,
-          moveRequests: {},
         },
+        board: freshBoard(),
+        currentPlayerUid: user.uid,
+        playerOrder: [user.uid],
+        scores: { [user.uid]: 0 },
+        moveCount: 0,
+        moveRequests: {},
       });
 
-      const verify = await get(roomRef(code));
+      const verify = await get(target);
       const room = verify.val();
 
       if (!verify.exists() || room?.hostUid !== user.uid) {
@@ -106,11 +103,13 @@ try {
 
       return { code, uid: user.uid, role: "host" };
     } catch (error) {
-  console.error("[DOTS AND BOXES] Room creation error:", {
-    code: error?.code,
-    message: error?.message,
-    uid: user?.uid,
-  }); {
+      console.error("[DOTS AND BOXES] Room creation error:", {
+        code: error?.code,
+        message: error?.message,
+        uid: user?.uid,
+      });
+
+      if (error?.code === "PERMISSION_DENIED") {
         throw new Error(
           "Firebase denied room creation. Check the Dots and Boxes Realtime Database rules."
         );
